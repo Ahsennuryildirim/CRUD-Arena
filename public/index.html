@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CRUD Arena | Veri Katmanı Lab</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <span class="eyebrow">VERİ KATMANI LABORATUVARI</span>
+        <h1>CRUD Arena</h1>
+        <p>Prisma ORM · PostgreSQL · CRUD</p>
+      </div>
+      <div class="pill" id="phaseBadge">Aşama yükleniyor</div>
+    </header>
+    <main>
+      <section class="panel" id="login">
+        <h2>Laboratuvara giriş</h2>
+        <p>Görev ekranına geçmek için adını yaz.</p>
+        <input id="name" placeholder="Adın" maxlength="30" />
+        <button id="join">Laboratuvara gir</button>
+      </section>
+      <div id="lab" hidden>
+        <div class="layout">
+          <section class="panel task">
+            <div class="taskHead">
+              <div>
+                <span class="eyebrow" id="stageLabel">AŞAMA</span>
+                <h2 id="taskTitle"></h2>
+              </div>
+              <div class="timer" id="clock">00:00</div>
+            </div>
+            <p id="prompt"></p>
+            <div class="callout">
+              <strong>İstenen:</strong> Kod editöründeki eksik veya hatalı
+              kısımları düzelt. Görev açıklamasındaki koşullara göre kodu
+              tamamla; ardından <b>Sorguyu çalıştır</b> düğmesine bas.
+            </div>
+            <label for="code">Kod editörü</label
+            ><textarea id="code" spellcheck="false"></textarea
+            ><button id="run">Sorguyu çalıştır</button>
+            <div id="feedback" class="feedback"></div>
+          </section>
+          <aside class="panel">
+            <h2>Veritabanı: Personel</h2>
+            <p class="muted">Gerçek PostgreSQL kayıtları</p>
+            <div id="rows"></div>
+            <div class="small" id="rowInfo">İşlemler burada görünür.</div>
+            <hr />
+            <h3>Sınıf ilerlemesi</h3>
+            <div id="scoreboard"></div>
+          </aside>
+        </div>
+      </div>
+      <section class="panel admin">
+<div id="teacherLogin">
+  <input id="teacherPin" type="password" placeholder="Öğretmen PIN">
+  <button id="teacherLoginBtn">Öğretmen Girişi</button>
+  <p id="loginFeedback" class="small"></p>
+</div>
+
+<div id="teacherPanel" style="display:none;">
+  <h2>Öğretmen Paneli</h2>
+  <p>Aşamaları sınıfa açabilir ve sınıf ilerlemesini sıfırlayabilirsiniz.</p>
+
+  <div class="adminRow">
+    <div class="stageBtns">
+      <button data-stage="1">1</button>
+      <button data-stage="2">2</button>
+      <button data-stage="3">3</button>
+      <button data-stage="4">4</button>
+      <button data-stage="5">5</button>
+    </div>
+
+    <button class="danger" id="reset">Sınıfı sıfırla</button>
+  </div>
+
+  <p id="adminFeedback" class="small"></p>
+</div>
+    </section>
+    </main>
+    <footer>
+      Öğrenci kodu güvenli doğrulama için kontrol edilir; doğrulanan görev,
+      sunucuda Prisma ile gerçek veritabanı işlemi gerçekleştirir.
+    </footer>
+    <script src="app.js"></script>
+  </body>
+</html>
